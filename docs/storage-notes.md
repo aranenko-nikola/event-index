@@ -19,6 +19,12 @@
 - `maxDataLength` is capped at 65,535 bytes and applies before hashing.
 - `recordBatch` is capped at 32 ids to keep a single call predictable.
 
+## Page edges
+
+- `page(offset)` with `offset >= totalIds()` returns an empty `uint256[]`.
+- The last page is shorter than `pageSize` when the remaining count is smaller.
+- Offsets are element indexes into `_ids`, not byte offsets.
+
 ## Tradeoff
 
 Offset pagination is simple but not stable under concurrent writes. If you need stable cursors, index the emitted events off-chain and keep this contract as the write log.
